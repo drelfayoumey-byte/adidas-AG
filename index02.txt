@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>adidas AG (ADS GY) — Executive Financial & P&L Portfolio Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    body.lang-ar {
+      font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .lang-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .tab-btn, .lang-btn {
+      transition: all 0.15s ease-in-out;
+    }
+    input[type="range"] {
+      accent-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Top Header Banner -->
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="badgeAnalysis" class="px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider bg-blue-600/20 text-blue-300 border border-blue-500/30 rounded-full">
+              Financial & Commercial Data Analysis
+            </span>
+            <span id="badgePmp" class="px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 rounded-full">
+              Model Integrity & Reconciliation Controls
+            </span>
+            <span id="badgeTicker" class="px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider bg-slate-700 text-slate-300 rounded-full">
+              Ticker: ADS GY Equity | FY 2019–FY 2023 (USD Millions)
+            </span>
+          </div>
+          <h1 id="mainTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            adidas AG — Executive P&L Performance & Margin Expansion Dashboard
+          </h1>
+          <p id="authorLine" class="text-slate-300 text-sm font-medium mt-1">
+            By Pharmacist: Ahmed Alaa Elfayoumy &nbsp;|&nbsp; Pharmacy Manager & Data Analyst (Retail Operations & Supply Chain) &nbsp;|&nbsp; Source: Bloomberg Income Statement (USD Millions)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Language Switcher (English / العربية) -->
+          <div class="inline-flex items-center bg-slate-800 border border-slate-700 p-1 rounded-xl" role="group" aria-label="Language Switcher">
+            <button id="btnEn" type="button" data-lang="en" class="lang-btn active px-3 py-1.5 text-xs font-bold rounded-lg">
+              English
+            </button>
+            <button id="btnAr" type="button" data-lang="ar" class="lang-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-300 hover:text-white">
+              العربية
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 bg-slate-800/80 border border-slate-700 px-4 py-2.5 rounded-xl">
+            <div class="h-3 w-3 rounded-full bg-emerald-400 shrink-0"></div>
+            <div>
+              <div id="auditLabel" class="text-xs text-slate-300 font-bold">Financial Reconciliation Check — Passed</div>
+              <div id="auditStatus" class="text-[11px] font-medium text-emerald-400">Calculated EBIT reconciles with reported EBIT (Variance: $0.00)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- 5 Executive KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-blue-900 p-5 shadow-sm">
+        <div id="kpi1Title" class="text-xs font-semibold uppercase tracking-wider text-slate-500">FY 2023 Revenue</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">$19,249.9M</div>
+        <div class="mt-2 flex items-center justify-between text-xs">
+          <span id="kpi1Badge" class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">+7.39% CAGR (n=4)</span>
+          <span id="kpi1Sub" class="text-slate-600 font-medium">FY23 YoY: +0.59%</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-teal-600 p-5 shadow-sm">
+        <div id="kpi2Title" class="text-xs font-semibold uppercase tracking-wider text-slate-500">FY 2023 Gross Profit</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">$9,553.2M</div>
+        <div class="mt-2 flex items-center justify-between text-xs">
+          <span id="kpi2Badge" class="font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">+9.72% CAGR (n=4)</span>
+          <span id="kpi2Sub" class="text-slate-600 font-medium">Margin: 49.63%</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-amber-600 p-5 shadow-sm">
+        <div id="kpi3Title" class="text-xs font-semibold uppercase tracking-wider text-slate-500">FY 2023 Operating Income</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">$1,665.7M</div>
+        <div class="mt-2 flex items-center justify-between text-xs">
+          <span id="kpi3Badge" class="font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">+22.88% CAGR (n=4)</span>
+          <span id="kpi3Sub" class="text-slate-600 font-medium">Margin: 8.65%</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-indigo-600 p-5 shadow-sm">
+        <div id="kpi4Title" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Retail (D2C) Growth</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">+14.56% CAGR</div>
+        <div class="mt-2 flex items-center justify-between text-xs">
+          <span id="kpi4Badge" class="font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">3.0x Wholesale</span>
+          <span id="kpi4Sub" class="text-slate-600 font-medium">Share: 23.78%</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-emerald-600 p-5 shadow-sm">
+        <div id="kpi5Title" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Reconciliation Check</div>
+        <div id="kpi5Val" class="text-2xl font-extrabold text-emerald-700 mt-1">Passed</div>
+        <div class="mt-2 flex items-center justify-between text-xs">
+          <span id="kpi5Badge" class="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Variance: $0.00</span>
+          <span id="kpi5Sub" class="text-slate-600 font-medium">$25.1M Adj. Isolated</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Chart Studio + What-If OpEx Simulator -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 id="explorerTitle" class="text-lg font-bold text-slate-900">Interactive Financial Explorer & OpEx Sensitivity Simulator</h2>
+          <p id="explorerSubtitle" class="text-sm text-slate-500">Switch analytical views or test hypothetical OpEx changes (±10%) — Scenario modeling, not a forecast.</p>
+        </div>
+
+        <!-- View Mode Tabs -->
+        <div class="flex flex-wrap gap-2" id="viewTabs">
+          <button data-view="core" class="tab-btn active px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300">
+            1. Core P&L Trajectory
+          </button>
+          <button data-view="margins" class="tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            2. Profitability Margins (%)
+          </button>
+          <button data-view="segments" class="tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            3. Channel Revenue Mix
+          </button>
+          <button data-view="bridge" class="tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            4. FY 2023 P&L Bridge
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulator Control Bar -->
+      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-center gap-4 flex-1">
+            <label id="simLabel" for="opexSlider" class="text-xs font-bold uppercase tracking-wider text-slate-700 whitespace-nowrap">
+              What-If OpEx Change (%):
+            </label>
+            <input id="opexSlider" type="range" min="-10" max="10" step="1" value="0" class="w-full max-w-xs cursor-pointer" />
+            <span id="opexSliderVal" class="px-2.5 py-1 text-xs font-bold rounded bg-slate-900 text-white min-w-[56px] text-center">
+              0%
+            </span>
+            <button id="resetSliderBtn" type="button" class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline">
+              Reset
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-5 text-xs">
+            <div>
+              <span id="simOpexLabel" class="text-slate-500">Simulated FY23 OpEx:</span>
+              <strong id="simOpex" class="text-slate-900 mx-1">$8,215.62M</strong>
+            </div>
+            <div>
+              <span id="simEbitLabel" class="text-slate-500">Simulated FY23 EBIT:</span>
+              <strong id="simEbit" class="text-amber-700 mx-1">$1,665.71M</strong>
+            </div>
+            <div>
+              <span id="simIncEbitLabel" class="text-slate-500">Incremental EBIT:</span>
+              <strong id="simIncEbit" class="text-blue-700 mx-1">$0.00M</strong>
+            </div>
+            <div>
+              <span id="simMarginLabel" class="text-slate-500">Simulated EBIT Margin:</span>
+              <strong id="simMargin" class="text-emerald-700 mx-1">8.65%</strong>
+            </div>
+          </div>
+        </div>
+        <div id="simDisclaimer" class="text-[11px] text-slate-500 italic">
+          Note: Sensitivity simulation models hypothetical ceteris paribus OpEx adjustments (Scenario ≠ Forecast) and assumes no secondary impact on top-line demand.
+        </div>
+      </div>
+
+      <!-- Main Chart Canvas -->
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 id="chartTitle" class="text-base font-bold text-slate-900">Core P&L Trajectory: Revenue, Gross Profit & EBIT (USD Millions)</h3>
+            <p id="chartSubtitle" class="text-xs text-slate-500">Margin Expansion + Operating Leverage drove EBIT CAGR (22.88%) to more than 3x Revenue CAGR (7.39%).</p>
+          </div>
+          <span id="chartBadge" class="hidden sm:inline-block px-3 py-1 text-xs font-semibold bg-blue-50 text-blue-800 rounded-full border border-blue-200">
+            FY 2019–FY 2023 Actuals (n=4)
+          </span>
+        </div>
+        <div class="relative h-[380px] w-full">
+          <canvas id="mainChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Analyst & Model Governance Insights Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Data Analyst Insights -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span id="daTag" class="px-2.5 py-1 text-xs font-bold bg-blue-100 text-blue-800 rounded-md">FINANCIAL STORYTELLING</span>
+          <h3 id="daHeading" class="text-base font-bold text-slate-900">Margin Expansion & Operating Leverage Drivers</h3>
+        </div>
+        <ul id="daList" class="space-y-3 text-sm text-slate-700 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="text-blue-600 font-bold mt-0.5">•</span>
+            <span><strong>Why EBIT Outpaced Revenue (22.88% vs. 7.39% CAGR):</strong> Driven by two compounding levers—<strong>Gross Margin expansion</strong> (+409 bps to 49.63%) and <strong>Operating Leverage</strong>, as FY 2023 OpEx edged down <strong>-0.40% YoY</strong> ($8,248.89M to $8,215.62M) despite modest top-line growth (+0.59% YoY).</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-blue-600 font-bold mt-0.5">•</span>
+            <span><strong>Channel Mix Shift (Correlation vs. Causation):</strong> Retail expanded at <strong>14.56% CAGR</strong> (vs. Wholesale 4.84% CAGR), lifting Retail's revenue contribution from <strong>18.36%</strong> (FY 2019) to <strong>23.78%</strong> (FY 2023). Increasing Retail contribution likely supported gross margin expansion alongside pricing, product mix, and cost discipline.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-blue-600 font-bold mt-0.5">•</span>
+            <span><strong>FY 2023 Growth Moderation vs. Profitability:</strong> While top-line momentum moderated in FY 2023 (+0.59% YoY to $19,249.93M as Wholesale softened -1.40% YoY), Gross Profit (+0.83% YoY) and lower OpEx lifted EBIT by <strong>+9.32% YoY</strong> to $1,665.71M.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Model Architecture & Reconciliation Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span id="pmpTag" class="px-2.5 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-md">DATA INTEGRITY & QA</span>
+          <h3 id="pmpHeading" class="text-base font-bold text-slate-900">Model Architecture & Reconciliation Scope</h3>
+        </div>
+        <ul id="pmpList" class="space-y-3 text-sm text-slate-700 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-600 font-bold mt-0.5">•</span>
+            <span><strong>3-Tier Financial Model Structure:</strong> Separated raw Bloomberg ingestion (<code>IS source</code>) from dynamic <code>INDEX/MATCH</code> calculation logic (<code>Calculations</code>) and executive reporting (<code>Report</code>) to prevent formula hardcoding.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-600 font-bold mt-0.5">•</span>
+            <span><strong>Segment Adjustment Isolation ($25.10M):</strong> Identified and isolated a $25.10M FY 2019 consolidation adjustment between channel sums ($14,450.56M) and reported revenue ($14,475.66M), ensuring segment contribution percentages sum cleanly to 100%.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-600 font-bold mt-0.5">•</span>
+            <span><strong>Targeted Formula Reconciliation (Variance: $0.00):</strong> The reconciliation check specifically validates internal formula consistency—confirming that calculated EBIT (<code>Gross Profit + Other Operating Revenue - OpEx</code>) matches Bloomberg's reported <code>IS_OPER_INC</code> across all five years.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Audited P&L Data Table -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h3 id="tableHeading" class="text-base font-bold text-slate-900">Income Statement, Channel Contribution & CAGR Summary (USD Millions)</h3>
+          <p id="tableSubheading" class="text-xs text-slate-500">Reconciled values from Bloomberg ADS GY Equity extract | Currency: USD Millions ($M).</p>
+        </div>
+        <span id="tablePeriodBadge" class="text-xs font-semibold text-slate-500">CAGR Formula: (FY23 / FY19)^(1/4) - 1 (n = 4 growth periods)</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+              <th id="thLineItem" class="py-3.5 px-5 text-start font-semibold">P&L Line Item</th>
+              <th class="py-3.5 px-4 text-end font-semibold">FY 2019</th>
+              <th class="py-3.5 px-4 text-end font-semibold">FY 2020</th>
+              <th class="py-3.5 px-4 text-end font-semibold">FY 2021</th>
+              <th class="py-3.5 px-4 text-end font-semibold">FY 2022</th>
+              <th class="py-3.5 px-4 text-end font-semibold">FY 2023</th>
+              <th id="thCagr" class="py-3.5 px-5 text-end font-semibold bg-slate-800">2019–2023 CAGR / Shift</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="hover:bg-slate-50">
+              <td id="rowWholesale" class="py-3 px-5 ps-8 text-start">Wholesale</td>
+              <td class="py-3 px-4 text-end font-mono">$10,003.70</td>
+              <td class="py-3 px-4 text-end font-mono">$10,853.04</td>
+              <td class="py-3 px-4 text-end font-mono">$12,462.05</td>
+              <td class="py-3 px-4 text-end font-mono">$12,259.54</td>
+              <td class="py-3 px-4 text-end font-mono">$12,087.66</td>
+              <td class="py-3 px-5 text-end font-semibold text-slate-900 bg-slate-50">4.84%</td>
+            </tr>
+            <tr class="bg-slate-50/50 text-xs text-slate-500">
+              <td id="rowWholesaleShare" class="py-2 px-5 ps-12 text-start italic">Wholesale Contribution (% of Revenue)</td>
+              <td class="py-2 px-4 text-end font-mono">69.11%</td>
+              <td class="py-2 px-4 text-end font-mono">68.23%</td>
+              <td class="py-2 px-4 text-end font-mono">67.18%</td>
+              <td class="py-2 px-4 text-end font-mono">64.06%</td>
+              <td class="py-2 px-4 text-end font-mono">62.79%</td>
+              <td class="py-2 px-5 text-end bg-slate-100">-632 bps</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td id="rowRetail" class="py-3 px-5 ps-8 text-start">Retail (D2C)</td>
+              <td class="py-3 px-4 text-end font-mono">$2,657.80</td>
+              <td class="py-3 px-4 text-end font-mono">$3,169.28</td>
+              <td class="py-3 px-4 text-end font-mono">$3,890.39</td>
+              <td class="py-3 px-4 text-end font-mono">$4,337.26</td>
+              <td class="py-3 px-4 text-end font-mono">$4,577.37</td>
+              <td class="py-3 px-5 text-end font-semibold text-indigo-700 bg-slate-50">14.56%</td>
+            </tr>
+            <tr class="bg-indigo-50/40 text-xs font-medium text-indigo-800">
+              <td id="rowRetailShare" class="py-2 px-5 ps-12 text-start italic">Retail Contribution (% of Revenue)</td>
+              <td class="py-2 px-4 text-end font-mono">18.36%</td>
+              <td class="py-2 px-4 text-end font-mono">19.92%</td>
+              <td class="py-2 px-4 text-end font-mono">20.97%</td>
+              <td class="py-2 px-4 text-end font-mono">22.66%</td>
+              <td class="py-2 px-4 text-end font-mono">23.78%</td>
+              <td class="py-2 px-5 text-end bg-indigo-100/50">+542 bps</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td id="rowOther" class="py-3 px-5 ps-8 text-start">Other Businesses</td>
+              <td class="py-3 px-4 text-end font-mono">$1,789.06</td>
+              <td class="py-3 px-4 text-end font-mono">$1,883.79</td>
+              <td class="py-3 px-4 text-end font-mono">$2,197.22</td>
+              <td class="py-3 px-4 text-end font-mono">$2,540.89</td>
+              <td class="py-3 px-4 text-end font-mono">$2,584.90</td>
+              <td class="py-3 px-5 text-end font-semibold text-slate-900 bg-slate-50">9.64%</td>
+            </tr>
+            <tr class="bg-slate-50/50 text-xs text-slate-500">
+              <td id="rowOtherShare" class="py-2 px-5 ps-12 text-start italic">Other Businesses Contribution (% of Revenue)</td>
+              <td class="py-2 px-4 text-end font-mono">12.36%</td>
+              <td class="py-2 px-4 text-end font-mono">11.84%</td>
+              <td class="py-2 px-4 text-end font-mono">11.85%</td>
+              <td class="py-2 px-4 text-end font-mono">13.28%</td>
+              <td class="py-2 px-4 text-end font-mono">13.43%</td>
+              <td class="py-2 px-5 text-end bg-slate-100">+107 bps</td>
+            </tr>
+            <tr class="hover:bg-slate-50 text-xs text-slate-500">
+              <td id="rowAdj" class="py-2.5 px-5 ps-8 text-start italic">Consolidation Adjustment (0.17% in FY19)</td>
+              <td class="py-2.5 px-4 text-end font-mono">$25.10</td>
+              <td class="py-2.5 px-4 text-end font-mono">$0.00</td>
+              <td class="py-2.5 px-4 text-end font-mono">$0.00</td>
+              <td class="py-2.5 px-4 text-end font-mono">$0.00</td>
+              <td class="py-2.5 px-4 text-end font-mono">$0.00</td>
+              <td class="py-2.5 px-5 text-end bg-slate-50">-17 bps</td>
+            </tr>
+            <tr class="bg-blue-50/60 font-bold text-slate-900">
+              <td id="rowRevenue" class="py-3 px-5 text-start">Total Revenue</td>
+              <td class="py-3 px-4 text-end font-mono">$14,475.66</td>
+              <td class="py-3 px-4 text-end font-mono">$15,906.11</td>
+              <td class="py-3 px-4 text-end font-mono">$18,549.66</td>
+              <td class="py-3 px-4 text-end font-mono">$19,137.69</td>
+              <td class="py-3 px-4 text-end font-mono">$19,249.93</td>
+              <td class="py-3 px-5 text-end text-blue-800 bg-blue-100/60">7.39%</td>
+            </tr>
+            <tr class="bg-blue-50/30 text-xs font-medium text-blue-800">
+              <td id="rowRevYoy" class="py-2 px-5 ps-8 text-start italic">Revenue YoY Growth (%)</td>
+              <td class="py-2 px-4 text-end font-mono">—</td>
+              <td class="py-2 px-4 text-end font-mono">+9.88%</td>
+              <td class="py-2 px-4 text-end font-mono">+16.62%</td>
+              <td class="py-2 px-4 text-end font-mono">+3.17%</td>
+              <td class="py-2 px-4 text-end font-mono">+0.59%</td>
+              <td class="py-2 px-5 text-end bg-blue-100/40">Avg: +7.57%</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td id="rowCogs" class="py-3 px-5 text-start">Cost of Revenue (COGS)</td>
+              <td class="py-3 px-4 text-end font-mono">$7,882.76</td>
+              <td class="py-3 px-4 text-end font-mono">$8,291.34</td>
+              <td class="py-3 px-4 text-end font-mono">$9,737.11</td>
+              <td class="py-3 px-4 text-end font-mono">$9,663.35</td>
+              <td class="py-3 px-4 text-end font-mono">$9,696.69</td>
+              <td class="py-3 px-5 text-end font-semibold text-slate-900 bg-slate-50">5.31%</td>
+            </tr>
+            <tr class="bg-teal-50/60 font-bold text-slate-900">
+              <td id="rowGp" class="py-3 px-5 text-start">Gross Profit</td>
+              <td class="py-3 px-4 text-end font-mono">$6,592.90</td>
+              <td class="py-3 px-4 text-end font-mono">$7,614.77</td>
+              <td class="py-3 px-4 text-end font-mono">$8,812.55</td>
+              <td class="py-3 px-4 text-end font-mono">$9,474.34</td>
+              <td class="py-3 px-4 text-end font-mono">$9,553.24</td>
+              <td class="py-3 px-5 text-end text-teal-800 bg-teal-100/60">9.72%</td>
+            </tr>
+            <tr class="bg-slate-50/80 text-xs font-semibold text-teal-800">
+              <td id="rowGpMargin" class="py-2.5 px-5 ps-8 text-start">Gross Profit Margin (%)</td>
+              <td class="py-2.5 px-4 text-end font-mono">45.54%</td>
+              <td class="py-2.5 px-4 text-end font-mono">47.87%</td>
+              <td class="py-2.5 px-4 text-end font-mono">47.51%</td>
+              <td class="py-2.5 px-4 text-end font-mono">49.51%</td>
+              <td class="py-2.5 px-4 text-end font-mono">49.63%</td>
+              <td class="py-2.5 px-5 text-end bg-slate-100">+409 bps</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td id="rowOtherOpRev" class="py-3 px-5 text-start">Other Operating Revenue</td>
+              <td class="py-3 px-4 text-end font-mono">$259.37</td>
+              <td class="py-3 px-4 text-end font-mono">$278.59</td>
+              <td class="py-3 px-4 text-end font-mono">$265.95</td>
+              <td class="py-3 px-4 text-end font-mono">$298.32</td>
+              <td class="py-3 px-4 text-end font-mono">$328.09</td>
+              <td class="py-3 px-5 text-end font-semibold text-slate-900 bg-slate-50">6.05%</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td id="rowOpex" class="py-3 px-5 text-start">Operating Expenses (OpEx)</td>
+              <td class="py-3 px-4 text-end font-mono">$6,121.58</td>
+              <td class="py-3 px-4 text-end font-mono">$6,694.10</td>
+              <td class="py-3 px-4 text-end font-mono">$7,751.54</td>
+              <td class="py-3 px-4 text-end font-mono">$8,248.89</td>
+              <td class="py-3 px-4 text-end font-mono">$8,215.62</td>
+              <td class="py-3 px-5 text-end font-semibold text-slate-900 bg-slate-50">7.63%</td>
+            </tr>
+            <tr class="bg-amber-50/70 font-bold text-slate-900">
+              <td id="rowEbit" class="py-3 px-5 text-start">Operating Income (EBIT)</td>
+              <td class="py-3 px-4 text-end font-mono">$730.68</td>
+              <td class="py-3 px-4 text-end font-mono">$1,199.26</td>
+              <td class="py-3 px-4 text-end font-mono">$1,326.96</td>
+              <td class="py-3 px-4 text-end font-mono">$1,523.77</td>
+              <td class="py-3 px-4 text-end font-mono">$1,665.71</td>
+              <td class="py-3 px-5 text-end text-amber-800 bg-amber-100/70">22.88%</td>
+            </tr>
+            <tr class="bg-slate-50/80 text-xs font-semibold text-amber-800">
+              <td id="rowEbitMargin" class="py-2.5 px-5 ps-8 text-start">EBIT Operating Margin (%)</td>
+              <td class="py-2.5 px-4 text-end font-mono">5.05%</td>
+              <td class="py-2.5 px-4 text-end font-mono">7.54%</td>
+              <td class="py-2.5 px-4 text-end font-mono">7.15%</td>
+              <td class="py-2.5 px-4 text-end font-mono">7.96%</td>
+              <td class="py-2.5 px-4 text-end font-mono">8.65%</td>
+              <td class="py-2.5 px-5 text-end bg-slate-100">+360 bps</td>
+            </tr>
+            <tr class="bg-emerald-50/50 text-xs font-bold text-emerald-800">
+              <td id="rowCheck" class="py-2.5 px-5 text-start">EBIT Formula Reconciliation Check (Variance)</td>
+              <td class="py-2.5 px-4 text-end font-mono">$0.00</td>
+              <td class="py-2.5 px-4 text-end font-mono">$0.00</td>
+              <td class="py-2.5 px-4 text-end font-mono">$0.00</td>
+              <td class="py-2.5 px-4 text-end font-mono">$0.00</td>
+              <td class="py-2.5 px-4 text-end font-mono">$0.00</td>
+              <td id="rowCheckStatus" class="py-2.5 px-5 text-end bg-emerald-100/60">PASSED</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footerText" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500">
+    By Pharmacist: Ahmed Alaa Elfayoumy &bull; Portfolio Artifact: Financial Storytelling, P&L Modeling & Data Reconciliation &bull; Source: Bloomberg (adidas AG / ADS GY Equity, USD Millions)
+  </footer>
+
+  <script>
+// ... existing code ... -->
+    const i18n = {
+      en: {
+        dir: 'ltr',
+        badgeAnalysis: 'Financial & Commercial Data Analysis',
+        badgePmp: 'Model Integrity & Reconciliation Controls',
+        badgeTicker: 'Ticker: ADS GY Equity | FY 2019–FY 2023 (USD Millions)',
+        mainTitle: 'adidas AG — Executive P&L Performance & Margin Expansion Dashboard',
+        authorLine: 'By Pharmacist: Ahmed Alaa Elfayoumy &nbsp;|&nbsp; Pharmacy Manager & Data Analyst (Retail Operations & Supply Chain) &nbsp;|&nbsp; Source: Bloomberg Income Statement (USD Millions)',
+        auditLabel: 'Financial Reconciliation Check — Passed',
+        auditStatus: 'Calculated EBIT reconciles with reported EBIT (Variance: $0.00)',
+        kpi1Title: 'FY 2023 Revenue', kpi1Badge: '+7.39% CAGR (n=4)', kpi1Sub: 'FY23 YoY: +0.59%',
+        kpi2Title: 'FY 2023 Gross Profit', kpi2Badge: '+9.72% CAGR (n=4)', kpi2Sub: 'Margin: 49.63%',
+        kpi3Title: 'FY 2023 Operating Income', kpi3Badge: '+22.88% CAGR (n=4)', kpi3Sub: 'Margin: 8.65%',
+        kpi4Title: 'Retail (D2C) Growth', kpi4Badge: '3.0x Wholesale', kpi4Sub: 'Share: 23.78%',
+        kpi5Title: 'Reconciliation Check', kpi5Val: 'Passed', kpi5Badge: 'Variance: $0.00', kpi5Sub: '$25.1M Adj. Isolated',
+        explorerTitle: 'Interactive Financial Explorer & OpEx Sensitivity Simulator',
+        explorerSubtitle: 'Switch analytical views or test hypothetical OpEx changes (±10%) — Scenario modeling, not a forecast.',
+        tabs: {
+          core: '1. Core P&L Trajectory',
+          margins: '2. Profitability Margins (%)',
+          segments: '3. Channel Revenue Mix',
+          bridge: '4. FY 2023 P&L Bridge'
+        },
+        simLabel: 'What-If OpEx Change (%):',
+        resetBtn: 'Reset',
+        simOpexLabel: 'Simulated FY23 OpEx:',
+        simEbitLabel: 'Simulated FY23 EBIT:',
+        simIncEbitLabel: 'Incremental EBIT:',
+        simMarginLabel: 'Simulated EBIT Margin:',
+        simDisclaimer: 'Note: Sensitivity simulation models hypothetical ceteris paribus OpEx adjustments (Scenario ≠ Forecast) and assumes no secondary impact on top-line demand.',
+        chartBadge: 'FY 2019–FY 2023 Actuals (n=4)',
+        coreTitle: 'Core P&L Trajectory: Revenue, Gross Profit & EBIT (USD Millions)',
+        coreSubDefault: 'Margin Expansion + Operating Leverage drove EBIT CAGR (22.88%) to more than 3x Revenue CAGR (7.39%).',
+        coreSubSim: (pct) => `Scenario View: Simulated EBIT under ${pct > 0 ? '+' : ''}${pct}% hypothetical OpEx change vs. baseline actuals.`,
+        marginsTitle: 'Profitability Margin Expansion: Gross Margin % vs. EBIT Operating Margin %',
+        marginsSub: 'Gross Margin gained +409 bps (45.54% to 49.63%) while EBIT Margin expanded +360 bps (5.05% to 8.65%).',
+        segmentsTitle: 'Channel Revenue Mix & Direct-to-Consumer (Retail) Share Shift (USD Millions)',
+        segmentsSub: 'Retail grew at 14.56% CAGR vs. Wholesale 4.84% CAGR, lifting Retail contribution from 18.36% to 23.78%.',
+        bridgeTitle: 'FY 2023 P&L Value Bridge: Revenue to Operating Income / EBIT (USD Millions)',
+        bridgeSub: 'Step-by-step walk from Top-Line Revenue ($19,249.93M) to Operating Income ($1,665.71M).',
+        series: {
+          revenue: 'Revenue ($M)',
+          grossProfit: 'Gross Profit ($M)',
+          ebit: 'EBIT ($M)',
+          simEbit: 'Simulated EBIT ($M)',
+          grossMargin: 'Gross Profit Margin (%)',
+          ebitMargin: 'EBIT Operating Margin (%)',
+          simEbitMargin: 'Simulated EBIT Margin (%)',
+          wholesale: 'Wholesale (2019–2023 CAGR 4.84%)',
+          retail: 'Retail / D2C (2019–2023 CAGR 14.56%)',
+          other: 'Other Businesses (2019–2023 CAGR 9.64%)',
+          bridgeLabels: ['Revenue', 'COGS', 'Gross Profit', 'OpEx', 'Other Op. Inc.', 'EBIT']
+        },
+        daTag: 'FINANCIAL STORYTELLING',
+        daHeading: 'Margin Expansion & Operating Leverage Drivers',
+        daItems: [
+          '<strong>Why EBIT Outpaced Revenue (22.88% vs. 7.39% CAGR):</strong> Driven by two compounding levers—<strong>Gross Margin expansion</strong> (+409 bps to 49.63%) and <strong>Operating Leverage</strong>, as FY 2023 OpEx edged down <strong>-0.40% YoY</strong> ($8,248.89M to $8,215.62M) despite modest top-line growth (+0.59% YoY).',
+          '<strong>Channel Mix Shift (Correlation vs. Causation):</strong> Retail expanded at <strong>14.56% CAGR</strong> (vs. Wholesale 4.84% CAGR), lifting Retail\'s revenue contribution from <strong>18.36%</strong> (FY 2019) to <strong>23.78%</strong> (FY 2023). Increasing Retail contribution likely supported gross margin expansion alongside pricing, product mix, and cost discipline.',
+          '<strong>FY 2023 Growth Moderation vs. Profitability:</strong> While top-line momentum moderated in FY 2023 (+0.59% YoY to $19,249.93M as Wholesale softened -1.40% YoY), Gross Profit (+0.83% YoY) and lower OpEx lifted EBIT by <strong>+9.32% YoY</strong> to $1,665.71M.'
+        ],
+        pmpTag: 'DATA INTEGRITY & QA',
+        pmpHeading: 'Model Architecture & Reconciliation Scope',
+        pmpItems: [
+          '<strong>3-Tier Financial Model Structure:</strong> Separated raw Bloomberg ingestion (<code>IS source</code>) from dynamic <code>INDEX/MATCH</code> calculation logic (<code>Calculations</code>) and executive reporting (<code>Report</code>) to prevent formula hardcoding.',
+          '<strong>Segment Adjustment Isolation ($25.10M):</strong> Identified and isolated a $25.10M FY 2019 consolidation adjustment between channel sums ($14,450.56M) and reported revenue ($14,475.66M), ensuring segment contribution percentages sum cleanly to 100%.',
+          '<strong>Targeted Formula Reconciliation (Variance: $0.00):</strong> The reconciliation check specifically validates internal formula consistency—confirming that calculated EBIT (<code>Gross Profit + Other Operating Revenue - OpEx</code>) matches Bloomberg\'s reported <code>IS_OPER_INC</code> across all five years.'
+        ],
+        tableHeading: 'Income Statement, Channel Contribution & CAGR Summary (USD Millions)',
+        tableSubheading: 'Reconciled values from Bloomberg ADS GY Equity extract | Currency: USD Millions ($M).',
+        tablePeriodBadge: 'CAGR Formula: (FY23 / FY19)^(1/4) - 1 (n = 4 growth periods)',
+        thLineItem: 'P&L Line Item',
+        thCagr: '2019–2023 CAGR / Shift',
+        rows: {
+          wholesale: 'Wholesale',
+          wholesaleShare: 'Wholesale Contribution (% of Revenue)',
+          retail: 'Retail (D2C)',
+          retailShare: 'Retail Contribution (% of Revenue)',
+          other: 'Other Businesses',
+          otherShare: 'Other Businesses Contribution (% of Revenue)',
+          adj: 'Consolidation Adjustment (0.17% in FY19)',
+          revenue: 'Total Revenue',
+          revYoy: 'Revenue YoY Growth (%)',
+          cogs: 'Cost of Revenue (COGS)',
+          gp: 'Gross Profit',
+          gpMargin: 'Gross Profit Margin (%)',
+          otherOpRev: 'Other Operating Revenue',
+          opex: 'Operating Expenses (OpEx)',
+          ebit: 'Operating Income (EBIT)',
+          ebitMargin: 'EBIT Operating Margin (%)',
+          check: 'EBIT Formula Reconciliation Check (Variance)',
+          checkStatus: 'PASSED'
+        },
+        footerText: 'By Pharmacist: Ahmed Alaa Elfayoumy &bull; Portfolio Artifact: Financial Storytelling, P&L Modeling & Data Reconciliation &bull; Source: Bloomberg (adidas AG / ADS GY Equity, USD Millions)'
+      },
+      ar: {
+        dir: 'rtl',
+        badgeAnalysis: 'تحليل البيانات المالية والتجارية',
+        badgePmp: 'ضوابط جودة البيانات والمطابقة المحاسبية',
+        badgeTicker: 'الرمز: ADS GY Equity | الفترة المالية 2019–2023 (بمليون دولار)',
+        mainTitle: 'أديداس (adidas AG) — لوحة الأداء المالي ونمو الهوامش الربحية',
+        authorLine: 'By Pharmacist: Ahmed Alaa Elfayoumy &nbsp;|&nbsp; مدير صيدليات ومحلل بيانات (تشغيل التجزئة وسلاسل الإمداد) &nbsp;|&nbsp; المصدر: بيانات بلومبرغ المالية (بمليون دولار)',
+        auditLabel: 'فحص مطابقة المعادلات المالية — ناجح (Passed)',
+        auditStatus: 'الربح التشغيلي المحسوب يتطابق مع المعلن في بلومبرغ (الفرق: $0.00)',
+        kpi1Title: 'إيرادات 2023', kpi1Badge: '+7.39% CAGR (n=4)', kpi1Sub: 'نمو سنوي 2023: +0.59%',
+        kpi2Title: 'مجمل الربح 2023', kpi2Badge: '+9.72% CAGR (n=4)', kpi2Sub: 'الهامش: 49.63%',
+        kpi3Title: 'الربح التشغيلي (EBIT) 2023', kpi3Badge: '+22.88% CAGR (n=4)', kpi3Sub: 'الهامش: 8.65%',
+        kpi4Title: 'نمو التجزئة المباشرة (Retail)', kpi4Badge: '3.0x ضعف الجملة', kpi4Sub: 'المساهمة: 23.78%',
+        kpi5Title: 'فحص المطابقة المالية', kpi5Val: 'ناجح (Passed)', kpi5Badge: 'الفرق: $0.00', kpi5Sub: 'عزل تسوية $25.1M',
+        explorerTitle: 'مستكشف البيانات المالية التفاعلي ومحاكي حساسية المصروفات التشغيلية',
+        explorerSubtitle: 'بدّل بين العروض التحليلية أو اختبر سيناريوهات تعديل المصروفات (±10%) — تحليل سيناريو افتراضي وليس توقعاً مستقبلياً.',
+        tabs: {
+          core: '1. مسار قائمة الدخل الأساسية',
+          margins: '2. هوامش الربحية (%)',
+          segments: '3. توزيع إيرادات القطاعات',
+          bridge: '4. جسر قائمة الدخل 2023'
+        },
+        simLabel: 'نسبة تعديل المصروفات الافتراضية (%):',
+        resetBtn: 'إعادة ضبط',
+        simOpexLabel: 'المصروفات التشغيلية المحاكاة (2023):',
+        simEbitLabel: 'الربح التشغيلي المحاكى (2023):',
+        simIncEbitLabel: 'التغير في الربح التشغيلي (Incremental EBIT):',
+        simMarginLabel: 'هامش EBIT المحاكى:',
+        simDisclaimer: 'ملاحظة: هذه المحاكاة تمثل تحليل سيناريو افتراضي (Scenario ≠ Forecast) لقياس حساسية EBIT لتغير المصروفات مع ثبات العوامل الأخرى.',
+        chartBadge: 'بيانات فعلية 2019–2023 (4 فترات نمو)',
+        coreTitle: 'مسار قائمة الدخل: الإيرادات ومجمل الربح والربح التشغيلي (بمليون دولار)',
+        coreSubDefault: 'قصة الأداء: توسع الهوامش + رافعة التشغيل رفعت نمو EBIT المركب (22.88%) إلى أكثر من 3 أضعاف نمو الإيرادات (7.39%).',
+        coreSubSim: (pct) => `عرض السيناريو: الربح التشغيلي المحاكى عند تعديل المصروفات التشغيلية بنسبة ${pct > 0 ? '+' : ''}${pct}% مقارنة بالبيانات الفعلية.`,
+        marginsTitle: 'تطور هوامش الربحية: هامش مجمل الربح مقابل هامش الربح التشغيلي (%)',
+        marginsSub: 'ارتفع هامش مجمل الربح بمقدار +409 نقطة أساس (من 45.54% إلى 49.63%) وارتفع هامش EBIT بمقدار +360 نقطة أساس (من 5.05% إلى 8.65%).',
+        segmentsTitle: 'توزيع الإيرادات حسب القنوات ونسبة مساهمة البيع المباشر Retail (بمليون دولار)',
+        segmentsSub: 'نما قطاع التجزئة بمعدل 14.56% مقابل 4.84% للجملة، لترتفع مساهمة التجزئة في الإيرادات من 18.36% إلى 23.78%.',
+        bridgeTitle: 'جسر قائمة الدخل لعام 2023: من الإيرادات إلى الربح التشغيلي EBIT (بمليون دولار)',
+        bridgeSub: 'تسلسل تفصيلي من إجمالي الإيرادات ($19,249.93M) وصولاً إلى الربح التشغيلي ($1,665.71M).',
+        series: {
+          revenue: 'الإيرادات ($M)',
+          grossProfit: 'مجمل الربح ($M)',
+          ebit: 'الربح التشغيلي EBIT ($M)',
+          simEbit: 'الربح التشغيلي المحاكى ($M)',
+          grossMargin: 'هامش مجمل الربح (%)',
+          ebitMargin: 'هامش الربح التشغيلي EBIT (%)',
+          simEbitMargin: 'هامش EBIT المحاكى (%)',
+          wholesale: 'الجملة Wholesale (نمو 4.84%)',
+          retail: 'التجزئة Retail (نمو 14.56%)',
+          other: 'القطاعات الأخرى (نمو 9.64%)',
+          bridgeLabels: ['الإيرادات', 'تكلفة الإيرادات', 'مجمل الربح', 'المصروفات التشغيلية', 'إيرادات تشغيلية أخرى', 'الربح التشغيلي EBIT']
+        },
+        daTag: 'السرد التحليلي المالي',
+        daHeading: 'محركات توسع الهوامش ورافعة التشغيل (Margin Expansion & Operating Leverage)',
+        daItems: [
+          '<strong>لماذا نما EBIT أسرع بكثير من الإيرادات (22.88% مقابل 7.39%):</strong> تحقق ذلك بفضل عاملين متكاملين: <strong>توسع هامش مجمل الربح</strong> (+409 نقطة أساس ليصل إلى 49.63%) و<strong>رافعة التشغيل</strong> حيث انخفضت المصروفات التشغيلية في 2023 بنسبة <strong>-0.40%</strong> ($8,248.89M إلى $8,215.62M) رغم تباطؤ نمو الإيرادات (+0.59%).',
+          '<strong>تغير مزيج القنوات (الارتباط مقابل السببية):</strong> نما قطاع التجزئة بمعدل <strong>14.56%</strong> مقابل 4.84% للجملة، لترتفع مساهمته من <strong>18.36%</strong> في 2019 إلى <strong>23.78%</strong> في 2023. يُرجّح أن زيادة مساهمة التجزئة دعمت تحسن هامش مجمل الربح جنباً إلى جنب مع التسعير وتنوع المنتجات وضبط التكاليف.',
+          '<strong>تباطؤ نمو الإيرادات في 2023 مقابل تحسن الربحية:</strong> رغم تباطؤ نمو الإيرادات في 2023 إلى +0.59% ($19,249.93M نتيجة تراجع الجملة -1.40%)، ساهم نمو مجمل الربح (+0.83%) وخفض المصروفات في رفع EBIT بنسبة <strong>+9.32%</strong> ليصل إلى $1,665.71M.'
+        ],
+        pmpTag: 'جودة البيانات والمطابقة',
+        pmpHeading: 'هيكلة النموذج المالي ونطاق فحص التدقيق',
+        pmpItems: [
+          '<strong>هيكلة نموذج مالي من 3 طبقات:</strong> فصل بيانات بلومبرغ الخام (<code>IS source</code>) عن معادلات الربط الديناميكية <code>INDEX/MATCH</code> (<code>Calculations</code>) والتقارير التنفيذية (<code>Report</code>).',
+          '<strong>عزل التسوية التجميعية ($25.10M):</strong> رصد وعزل بند التسوية البالغ $25.10M في عام 2019 بين مجموع القطاعات ($14,450.56M) وإجمالي الإيرادات المعلن ($14,475.66M) لضمان دقة نسب مساهمة القطاعات.',
+          '<strong>نطاق فحص المطابقة (Variance: $0.00):</strong> يختبر الفحص صحة معادلة حساب الربح التشغيلي (<code>Gross Profit + Other Operating Revenue - OpEx</code>) ومطابقتها مع بند <code>IS_OPER_INC</code> المعلن في بلومبرغ عبر جميع السنوات الخمس.'
+        ],
+        tableHeading: 'قائمة الدخل ونسب مساهمة القطاعات ومعدلات النمو CAGR (بمليون دولار)',
+        tableSubheading: 'بيانات مطابقة من مستخرج بلومبرغ لشركة adidas AG | الوحدة المالية: مليون دولار أمريكي ($M).',
+        tablePeriodBadge: 'معادلة CAGR: (FY23 / FY19)^(1/4) - 1 (عدد فترات النمو n = 4)',
+        thLineItem: 'بند قائمة الدخل',
+        thCagr: 'معدل النمو (2019–2023) / التغير',
+        rows: {
+          wholesale: 'الجملة (Wholesale)',
+          wholesaleShare: 'نسبة مساهمة الجملة من الإيرادات (%)',
+          retail: 'التجزئة المباشرة (Retail)',
+          retailShare: 'نسبة مساهمة التجزئة من الإيرادات (%)',
+          other: 'القطاعات الأخرى (Other Businesses)',
+          otherShare: 'نسبة مساهمة القطاعات الأخرى من الإيرادات (%)',
+          adj: 'تسوية تجميع القطاعات (0.17% في 2019)',
+          revenue: 'إجمالي الإيرادات (Total Revenue)',
+          revYoy: 'معدل النمو السنوي للإيرادات (YoY %)',
+          cogs: 'تكلفة الإيرادات (COGS)',
+          gp: 'مجمل الربح (Gross Profit)',
+          gpMargin: 'هامش مجمل الربح (%)',
+          otherOpRev: 'إيرادات تشغيلية أخرى (Other Operating Revenue)',
+          opex: 'المصروفات التشغيلية (Operating Expenses)',
+          ebit: 'الربح التشغيلي (EBIT)',
+          ebitMargin: 'هامش الربح التشغيلي (%)',
+          check: 'فحص مطابقة معادلة EBIT (الفرق)',
+          checkStatus: 'ناجح (PASSED)'
+        },
+        footerText: 'By Pharmacist: Ahmed Alaa Elfayoumy &bull; عمل بورتفوليو: السرد المالي بالبيانات، نمذجة قائمة الدخل وضبط الجودة &bull; المصدر: بلومبرغ (adidas AG / ADS GY Equity، بمليون دولار)'
+      }
+    };
+
+    let currentLang = 'en';
+    let currentView = 'core';
+    let opexAdjPct = 0;
+    let chartInstance = null;
+
+    const ctx = document.getElementById('mainChart').getContext('2d');
+
+    function getSimulatedSeries() {
+      return auditedData.map(d => {
+        const simOpex = d.opex * (1 + opexAdjPct / 100);
+        const simEbit = d.grossProfit + d.otherOpRev - simOpex;
+        const simEbitMargin = (simEbit / d.revenue) * 100;
+        return { ...d, simOpex, simEbit, simEbitMargin };
+      });
+    }
+
+    function applyLanguageUI() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+      document.body.classList.toggle('lang-ar', currentLang === 'ar');
+
+      document.getElementById('btnEn').classList.toggle('active', currentLang === 'en');
+      document.getElementById('btnEn').classList.toggle('text-slate-300', currentLang !== 'en');
+      document.getElementById('btnAr').classList.toggle('active', currentLang === 'ar');
+      document.getElementById('btnAr').classList.toggle('text-slate-300', currentLang !== 'ar');
+
+      document.getElementById('badgeAnalysis').textContent = t.badgeAnalysis;
+      document.getElementById('badgePmp').textContent = t.badgePmp;
+      document.getElementById('badgeTicker').textContent = t.badgeTicker;
+      document.getElementById('mainTitle').textContent = t.mainTitle;
+      document.getElementById('authorLine').innerHTML = t.authorLine;
+      document.getElementById('auditLabel').textContent = t.auditLabel;
+      document.getElementById('auditStatus').textContent = t.auditStatus;
+
+      document.getElementById('kpi1Title').textContent = t.kpi1Title;
+      document.getElementById('kpi1Badge').textContent = t.kpi1Badge;
+      document.getElementById('kpi1Sub').textContent = t.kpi1Sub;
+
+      document.getElementById('kpi2Title').textContent = t.kpi2Title;
+      document.getElementById('kpi2Badge').textContent = t.kpi2Badge;
+      document.getElementById('kpi2Sub').textContent = t.kpi2Sub;
+
+      document.getElementById('kpi3Title').textContent = t.kpi3Title;
+      document.getElementById('kpi3Badge').textContent = t.kpi3Badge;
+      document.getElementById('kpi3Sub').textContent = t.kpi3Sub;
+
+      document.getElementById('kpi4Title').textContent = t.kpi4Title;
+      document.getElementById('kpi4Badge').textContent = t.kpi4Badge;
+      document.getElementById('kpi4Sub').textContent = t.kpi4Sub;
+
+      document.getElementById('kpi5Title').textContent = t.kpi5Title;
+      document.getElementById('kpi5Val').textContent = t.kpi5Val;
+      document.getElementById('kpi5Badge').textContent = t.kpi5Badge;
+      document.getElementById('kpi5Sub').textContent = t.kpi5Sub;
+
+      document.getElementById('explorerTitle').textContent = t.explorerTitle;
+      document.getElementById('explorerSubtitle').textContent = t.explorerSubtitle;
+
+      document.querySelectorAll('#viewTabs .tab-btn').forEach(btn => {
+        const viewKey = btn.dataset.view;
+        if (t.tabs[viewKey]) btn.textContent = t.tabs[viewKey];
+      });
+
+      document.getElementById('simLabel').textContent = t.simLabel;
+      document.getElementById('resetSliderBtn').textContent = t.resetBtn;
+      document.getElementById('simOpexLabel').textContent = t.simOpexLabel;
+      document.getElementById('simEbitLabel').textContent = t.simEbitLabel;
+      document.getElementById('simIncEbitLabel').textContent = t.simIncEbitLabel;
+      document.getElementById('simMarginLabel').textContent = t.simMarginLabel;
+      document.getElementById('simDisclaimer').textContent = t.simDisclaimer;
+      document.getElementById('chartBadge').textContent = t.chartBadge;
+
+      document.getElementById('daTag').textContent = t.daTag;
+      document.getElementById('daHeading').textContent = t.daHeading;
+      document.getElementById('daList').innerHTML = t.daItems.map(item =>
+        `<li class="flex items-start gap-2.5"><span class="text-blue-600 font-bold mt-0.5">•</span><span>${item}</span></li>`
+      ).join('');
+
+      document.getElementById('pmpTag').textContent = t.pmpTag;
+      document.getElementById('pmpHeading').textContent = t.pmpHeading;
+      document.getElementById('pmpList').innerHTML = t.pmpItems.map(item =>
+        `<li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold mt-0.5">•</span><span>${item}</span></li>`
+      ).join('');
+
+      document.getElementById('tableHeading').textContent = t.tableHeading;
+      document.getElementById('tableSubheading').textContent = t.tableSubheading;
+      document.getElementById('tablePeriodBadge').textContent = t.tablePeriodBadge;
+      document.getElementById('thLineItem').textContent = t.thLineItem;
+      document.getElementById('thCagr').textContent = t.thCagr;
+
+      Object.entries(t.rows).forEach(([key, text]) => {
+        const elId = 'row' + key.charAt(0).toUpperCase() + key.slice(1);
+        const el = document.getElementById(elId);
+        if (el) el.textContent = text;
+      });
+
+      document.getElementById('footerText').innerHTML = t.footerText;
+    }
+
+    function updateSimulatorReadout() {
+      const sim = getSimulatedSeries();
+      const fy23 = sim[sim.length - 1];
+      const incEbit = fy23.simEbit - fy23.ebit;
+      const incSign = incEbit > 0.001 ? '+' : (incEbit < -0.001 ? '-' : '');
+      document.getElementById('opexSliderVal').textContent = (opexAdjPct > 0 ? `+${opexAdjPct}%` : `${opexAdjPct}%`);
+      document.getElementById('simOpex').textContent = `$${fy23.simOpex.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M`;
+      document.getElementById('simEbit').textContent = `$${fy23.simEbit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M`;
+      document.getElementById('simIncEbit').textContent = `${incSign}$${Math.abs(incEbit).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M`;
+      document.getElementById('simMargin').textContent = `${fy23.simEbitMargin.toFixed(2)}%`;
+    }
+
+    function renderChart() {
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      const t = i18n[currentLang];
+      const sim = getSimulatedSeries();
+      const labels = sim.map(d => d.year);
+      const titleEl = document.getElementById('chartTitle');
+      const subtitleEl = document.getElementById('chartSubtitle');
+
+      if (currentView === 'core') {
+        titleEl.textContent = t.coreTitle;
+        subtitleEl.textContent = opexAdjPct === 0 ? t.coreSubDefault : t.coreSubSim(opexAdjPct);
+
+        const datasets = [
+          {
+            label: t.series.revenue,
+            data: sim.map(d => d.revenue),
+            backgroundColor: '#1e3a8a',
+            borderRadius: 6
+          },
+          {
+            label: t.series.grossProfit,
+            data: sim.map(d => d.grossProfit),
+            backgroundColor: '#0d9488',
+            borderRadius: 6
+          },
+          {
+            label: opexAdjPct === 0 ? t.series.ebit : t.series.simEbit,
+            data: sim.map(d => Number(d.simEbit.toFixed(2))),
+            backgroundColor: '#d97706',
+            borderRadius: 6
+          }
+        ];
+
+        chartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: { labels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: {
+              legend: { position: 'top', labels: { usePointStyle: true, font: { weight: '600' } } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: $${Number(ctx.raw).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#e2e8f0' },
+                ticks: { callback: v => '$' + v.toLocaleString() + 'M' }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+
+      } else if (currentView === 'margins') {
+        titleEl.textContent = t.marginsTitle;
+        subtitleEl.textContent = t.marginsSub;
+
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: t.series.grossMargin,
+                data: sim.map(d => d.grossMargin),
+                borderColor: '#0d9488',
+                backgroundColor: '#0d9488',
+                borderWidth: 3,
+                pointRadius: 5,
+                tension: 0.2,
+                yAxisID: 'y'
+              },
+              {
+                label: opexAdjPct === 0 ? t.series.ebitMargin : t.series.simEbitMargin,
+                data: sim.map(d => Number(d.simEbitMargin.toFixed(2))),
+                borderColor: '#d97706',
+                backgroundColor: '#d97706',
+                borderDash: [6, 4],
+                borderWidth: 3,
+                pointRadius: 5,
+                tension: 0.2,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: {
+              legend: { position: 'top', labels: { usePointStyle: true, font: { weight: '600' } } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${Number(ctx.raw).toFixed(2)}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                type: 'linear',
+                position: currentLang === 'ar' ? 'right' : 'left',
+                min: 42,
+                max: 53,
+                grid: { color: '#e2e8f0' },
+                ticks: { callback: v => v + '%', color: '#0d9488' },
+                title: { display: true, text: t.series.grossMargin, color: '#0d9488', font: { weight: '600' } }
+              },
+              y1: {
+                type: 'linear',
+                position: currentLang === 'ar' ? 'left' : 'right',
+                min: 2,
+                max: 14,
+                grid: { drawOnChartArea: false },
+                ticks: { callback: v => v + '%', color: '#d97706' },
+                title: { display: true, text: t.series.ebitMargin, color: '#d97706', font: { weight: '600' } }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+
+      } else if (currentView === 'segments') {
+        titleEl.textContent = t.segmentsTitle;
+        subtitleEl.textContent = t.segmentsSub;
+
+        chartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: t.series.wholesale,
+                data: sim.map(d => d.wholesale),
+                backgroundColor: '#2563eb'
+              },
+              {
+                label: t.series.retail,
+                data: sim.map(d => d.retail),
+                backgroundColor: '#4f46e5'
+              },
+              {
+                label: t.series.other,
+                data: sim.map(d => d.other),
+                backgroundColor: '#94a3b8'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: {
+              legend: { position: 'top', labels: { usePointStyle: true, font: { weight: '600' } } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: $${Number(ctx.raw).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M`
+                }
+              }
+            },
+            scales: {
+              x: { stacked: true, grid: { display: false } },
+              y: {
+                stacked: true,
+                grid: { color: '#e2e8f0' },
+                ticks: { callback: v => '$' + v.toLocaleString() + 'M' }
+              }
+            }
+          }
+        });
+
+      } else if (currentView === 'bridge') {
+        const fy23 = sim[sim.length - 1];
+        titleEl.textContent = t.bridgeTitle;
+        subtitleEl.textContent = t.bridgeSub;
+
+        const gpBase = fy23.grossProfit;
+        const afterOpex = Math.max(0, gpBase - fy23.simOpex);
+
+        chartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: t.series.bridgeLabels,
+            datasets: [
+              {
+                label: t.bridgeTitle,
+                data: [
+                  [0, fy23.revenue],
+                  [gpBase, fy23.revenue],
+                  [0, gpBase],
+                  [afterOpex, gpBase],
+                  [afterOpex, fy23.simEbit],
+                  [0, fy23.simEbit]
+                ],
+                backgroundColor: [
+                  '#1e3a8a',
+                  '#ef4444',
+                  '#0d9488',
+                  '#ef4444',
+                  '#10b981',
+                  '#d97706'
+                ],
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const [low, high] = ctx.raw;
+                    const diff = (high - low).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    return `${ctx.label}: $${diff}M`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#e2e8f0' },
+                ticks: { callback: v => '$' + v.toLocaleString() + 'M' }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
+
+    // Language Switcher Listeners
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        applyLanguageUI();
+        renderChart();
+      });
+    });
+
+    // View Tabs Listeners
+    document.querySelectorAll('#viewTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#viewTabs .tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('bg-white', 'text-slate-700');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('bg-white', 'text-slate-700');
+        currentView = btn.dataset.view;
+        renderChart();
+      });
+    });
+
+    const slider = document.getElementById('opexSlider');
+    slider.addEventListener('input', e => {
+      opexAdjPct = Number(e.target.value);
+      updateSimulatorReadout();
+      renderChart();
+    });
+
+    document.getElementById('resetSliderBtn').addEventListener('click', () => {
+      opexAdjPct = 0;
+      slider.value = 0;
+      updateSimulatorReadout();
+      renderChart();
+    });
+
+    // Initial Render
+    applyLanguageUI();
+    updateSimulatorReadout();
+    renderChart();
+  </script>
+</body>
+</html>
